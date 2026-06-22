@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background font-body text-white/80 antialiased;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-accent-gold/20 hover:bg-accent-gold/30;
+  }
+
+  ::selection {
+    @apply bg-accent-gold/30 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-background-card backdrop-blur-xl;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-accent-gold/20 hover:bg-background-cardHover hover:shadow-gold;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-gold via-accent-teal to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    @apply relative overflow-hidden;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-accent-gold/30 via-accent-teal/30 to-accent-purple/30 opacity-0 transition-opacity duration-500;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    padding: 1px;
+  }
+
+  .gradient-border:hover::before {
+    @apply opacity-100;
+  }
+
+  .section-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .section-title {
+    @apply font-heading text-4xl font-bold tracking-wide text-white md:text-5xl lg:text-6xl;
+  }
+
+  .section-subtitle {
+    @apply mt-4 max-w-2xl text-lg text-white/60;
+  }
+
+  .card {
+    @apply glass rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card glass-hover;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-accent-purple/10 px-3 py-1 text-xs font-medium text-accent-purpleLight;
+  }
+
+  .skill-tag {
+    @apply inline-flex items-center rounded-lg border border-white/5 bg-white/5 px-3 py-1.5 text-sm text-white/70 transition-all duration-200 hover:border-accent-teal/30 hover:bg-accent-teal/5 hover:text-accent-teal;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .badge-gold {
+    @apply badge bg-accent-gold/10 text-accent-gold;
+  }
+
+  .badge-teal {
+    @apply badge bg-accent-teal/10 text-accent-teal;
+  }
+
+  .badge-purple {
+    @apply badge bg-accent-purple/10 text-accent-purpleLight;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-accent-gold after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-white/5;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-accent-gold/50 focus:outline-none focus:ring-1 focus:ring-accent-gold/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .bg-glow {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 70%
+    );
+  }
+
+  .bg-glow-teal {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 217, 255, 0.06) 0%,
+      transparent 70%
+    );
+  }
+}

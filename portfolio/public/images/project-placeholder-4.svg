@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#1a1f3a"/>
+  <rect x="50" y="50" width="700" height="350" rx="24" stroke="#D4AF37" stroke-width="1" opacity="0.2"/>
+  <text x="400" y="230" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" fill="#D4AF37" opacity="0.4">Project 4</text>
+</svg>
